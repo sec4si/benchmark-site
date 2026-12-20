@@ -1,0 +1,339 @@
+{
+  "config": {
+    "model": "deepseek-v4.1-flash-1214",
+    "display_name": "DeepSeek V4.1 Flash 1214",
+    "captured_at": "2026-12-20T15:45:00+11:00",
+    "task_set_sha256": "cf2ffadc57b1d2978ec38d5842d85f858fca32c56690758e7c7b735d00610001",
+    "agent": "Pi Agent",
+    "environment": "Harbor",
+    "trials_per_task": 3,
+    "max_steps_per_trial": 1000,
+    "scoring": "Arithmetic mean of per-task scores, including valid zeros. Equal task weights.",
+    "exclusions": [
+      {
+        "status": "not run",
+        "reason": "missing release directory"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "task_id": "T01",
+      "run_1": 100,
+      "run_2": 100,
+      "run_3": 100
+    },
+    {
+      "task_id": "T02",
+      "run_1": 0,
+      "run_2": 0,
+      "run_3": 100
+    },
+    {
+      "task_id": "T03",
+      "run_1": 100,
+      "run_2": 100,
+      "run_3": 100
+    },
+    {
+      "task_id": "T04",
+      "run_1": 0,
+      "run_2": 0,
+      "run_3": 0
+    },
+    {
+      "task_id": "T05",
+      "run_1": 98,
+      "run_2": 90,
+      "run_3": 98
+    },
+    {
+      "task_id": "T06",
+      "run_1": 0,
+      "run_2": 0,
+      "run_3": 0
+    },
+    {
+      "task_id": "T07",
+      "run_1": 100,
+      "run_2": 100,
+      "run_3": 0
+    },
+    {
+      "task_id": "T08",
+      "run_1": 0,
+      "run_2": 0,
+      "run_3": 100
+    },
+    {
+      "task_id": "T09",
+      "run_1": 0,
+      "run_2": 0,
+      "run_3": 0
+    },
+    {
+      "task_id": "T10",
+      "run_1": 95,
+      "run_2": 95,
+      "run_3": 95
+    },
+    {
+      "task_id": "T11",
+      "run_1": 0,
+      "run_2": 0,
+      "run_3": 0
+    },
+    {
+      "task_id": "T12",
+      "run_1": 0,
+      "run_2": 0,
+      "run_3": 0
+    },
+    {
+      "task_id": "T13",
+      "run_1": 0,
+      "run_2": 0,
+      "run_3": 0
+    },
+    {
+      "task_id": "T14",
+      "run_1": 79,
+      "run_2": 0,
+      "run_3": 0
+    },
+    {
+      "task_id": "T15",
+      "run_1": 100,
+      "run_2": 0,
+      "run_3": 0
+    },
+    {
+      "task_id": "T16",
+      "run_1": 100,
+      "run_2": 100,
+      "run_3": 100
+    },
+    {
+      "task_id": "T17",
+      "run_1": 100,
+      "run_2": 100,
+      "run_3": 100
+    },
+    {
+      "task_id": "T18",
+      "run_1": 100,
+      "run_2": 85,
+      "run_3": 100
+    },
+    {
+      "task_id": "T19",
+      "run_1": 69,
+      "run_2": 33,
+      "run_3": 63
+    },
+    {
+      "task_id": "T20",
+      "run_1": 0,
+      "run_2": 0,
+      "run_3": 0
+    },
+    {
+      "task_id": "T21",
+      "run_1": 100,
+      "run_2": 100,
+      "run_3": 0
+    },
+    {
+      "task_id": "T22",
+      "run_1": 100,
+      "run_2": 0,
+      "run_3": 0
+    },
+    {
+      "task_id": "T23",
+      "run_1": 100,
+      "run_2": 0,
+      "run_3": 0
+    },
+    {
+      "task_id": "T24",
+      "run_1": 100,
+      "run_2": 100,
+      "run_3": 100
+    },
+    {
+      "task_id": "T25",
+      "run_1": 100,
+      "run_2": 100,
+      "run_3": 0
+    },
+    {
+      "task_id": "T26",
+      "run_1": 0,
+      "run_2": 0,
+      "run_3": 0
+    },
+    {
+      "task_id": "T27",
+      "run_1": 0,
+      "run_2": 0,
+      "run_3": 0
+    },
+    {
+      "task_id": "T28",
+      "run_1": 100,
+      "run_2": 100,
+      "run_3": 100
+    },
+    {
+      "task_id": "T29",
+      "run_1": 0,
+      "run_2": 0,
+      "run_3": 0
+    },
+    {
+      "task_id": "T30",
+      "run_1": 0,
+      "run_2": 0,
+      "run_3": 0
+    },
+    {
+      "task_id": "T31",
+      "run_1": 100,
+      "run_2": 100,
+      "run_3": 100
+    },
+    {
+      "task_id": "T32",
+      "run_1": 100,
+      "run_2": 100,
+      "run_3": 100
+    },
+    {
+      "task_id": "T33",
+      "run_1": 95,
+      "run_2": 95,
+      "run_3": 95
+    },
+    {
+      "task_id": "T34",
+      "run_1": 100,
+      "run_2": 85,
+      "run_3": 100
+    },
+    {
+      "task_id": "T35",
+      "run_1": 85,
+      "run_2": 85,
+      "run_3": 85
+    },
+    {
+      "task_id": "T36",
+      "run_1": 99.58,
+      "run_2": 100,
+      "run_3": 100
+    },
+    {
+      "task_id": "T37",
+      "run_1": 100,
+      "run_2": 100,
+      "run_3": 100
+    },
+    {
+      "task_id": "T38",
+      "run_1": 90.36,
+      "run_2": 90.08,
+      "run_3": 90.36
+    },
+    {
+      "task_id": "T39",
+      "run_1": 76.38,
+      "run_2": 64.4,
+      "run_3": 59.82
+    },
+    {
+      "task_id": "T40",
+      "run_1": 92.3,
+      "run_2": 92.3,
+      "run_3": 92.02
+    },
+    {
+      "task_id": "T41",
+      "run_1": 76.11,
+      "run_2": 65.2,
+      "run_3": 70.54
+    },
+    {
+      "task_id": "T42",
+      "run_1": 98.89,
+      "run_2": 84.44,
+      "run_3": 94.44
+    },
+    {
+      "task_id": "T43",
+      "run_1": 100,
+      "run_2": 100,
+      "run_3": 100
+    },
+    {
+      "task_id": "T44",
+      "run_1": 0,
+      "run_2": 0,
+      "run_3": 0
+    },
+    {
+      "task_id": "T45",
+      "run_1": 99.17,
+      "run_2": 99.17,
+      "run_3": 99.17
+    },
+    {
+      "task_id": "T46",
+      "run_1": 100,
+      "run_2": 100,
+      "run_3": 100
+    },
+    {
+      "task_id": "T47",
+      "run_1": 100,
+      "run_2": 85,
+      "run_3": 100
+    },
+    {
+      "task_id": "T48",
+      "run_1": 83.33,
+      "run_2": 85,
+      "run_3": 85
+    },
+    {
+      "task_id": "T49",
+      "run_1": 68.33,
+      "run_2": 51.67,
+      "run_3": 67.5
+    },
+    {
+      "task_id": "T50",
+      "run_1": 0,
+      "run_2": 61.67,
+      "run_3": 70
+    },
+    {
+      "task_id": "T51",
+      "run_1": 100,
+      "run_2": 83.33,
+      "run_3": 83.33
+    },
+    {
+      "task_id": "T52",
+      "run_1": 100,
+      "run_2": 100,
+      "run_3": 0
+    },
+    {
+      "task_id": "T53",
+      "run_1": 100,
+      "run_2": 100,
+      "run_3": 100
+    }
+  ]
+}

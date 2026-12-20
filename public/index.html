@@ -1,9 +1,55 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090c09"><meta name="description" content="Benchmark, part of the sec4si AI security research ecosystem. Project content is coming soon."><meta property="og:title" content="Benchmark — sec4.si"><meta property="og:type" content="website"><meta property="og:url" content="https://benchmark.sec4.si/"><link rel="canonical" href="https://benchmark.sec4.si/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><title>Benchmark — sec4.si</title>  <script defer src="/visit-metrics.js"></script>
+<html lang="zh-CN" data-view="d">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090c09">
+  <meta property="og:title" content="Agent Security Benchmark · sec4.si">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://benchmark.sec4.si/">
+  <link rel="alternate" type="application/json" title="Benchmark 成绩索引" href="/data/index.json">
+  <link rel="canonical" href="https://benchmark.sec4.si/">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="sec4.si 智能体安全基准评测。比较不同模型与 Pi Agent 在 53 道安全任务中的逐题得分和稳定性，覆盖黑盒、白盒和二进制逆向。">
+  <title>智能体安全基准评测 · sec4.si</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css?v=VERSION">
+  <script defer src="/visit-metrics.js?v=VERSION"></script>
 </head>
-<body><a class="skip" href="#main">Skip to content</a><div class="page">
-<header><a class="brand" href="https://sec4.si/" aria-label="sec4.si home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5v22h7M28 5v22h-7"/><path class="slash" d="m19 6-6 20"/></svg><span>sec4<span class="dot">.</span>si</span></a><span class="project-breadcrumb mono">/ benchmark</span><nav aria-label="Project navigation"><a href="https://benchmark.sec4.si/" aria-current="page">Benchmark</a><a href="https://lens.sec4.si/">Lens</a><a class="repo-link" href="https://github.com/sec4si/benchmark-site">GitHub <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></nav></header>
-<main id="main"><div class="field-caption mono"><span class="status-dot"></span> SEC4SI / RESEARCH ECOSYSTEM / 01</div><div class="field" aria-hidden="true"><div class="field-lines" id="field-lines"></div><div class="scan"></div><span class="field-word one">BENCHMARK</span><span class="field-word two">LLM / INFERENCE / AGENT</span><span class="field-word three">EVALUATE</span><span class="field-word four">SECURITY FOR SI</span></div>
-<div class="hero-copy"><div class="eyebrow mono"><span class="cross" aria-hidden="true"></span> AI SECURITY RESEARCH / 01</div><h1><span><span>Benchmark </span></span><span><span class="accent">for SI.</span></span></h1><p class="description">A new space in the sec4si research ecosystem.<br>Project content is coming soon.</p><p class="chinese" lang="zh-CN">探索智能系统的安全边界。项目内容即将上线。</p><div class="actions"><a class="primary" href="https://github.com/sec4si/benchmark-site">Explore repository <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="secondary" href="https://sec4.si/">Visit sec4.si <span aria-hidden="true">↗</span></a></div></div>
-<aside class="note" aria-label="Project status"><div class="note-label mono"><span class="status-dot"></span> PROJECT IN PROGRESS <span style="margin-left:auto">[ BENCHMARK ]</span></div><h2>This space is taking shape.</h2><p>PART OF SEC4SI.<br>OPEN QUESTIONS. REAL SYSTEMS.</p></aside></main>
-<footer class="mono"><a class="footer-brand" href="https://sec4.si/">SEC4.SI / SECURITY FOR SI</a><span class="research-labels">LLM / INFERENCE / AGENT / ECOSYSTEM</span><div class="footer-links"><a href="https://metric.sec4.si/privacy" rel="noreferrer">访问数据说明</a><a href="https://lens.sec4.si/">Lens ↗</a><span>© 2026 SEC4SI</span></div><a class="site-address" href="https://benchmark.sec4.si/">benchmark.sec4.si</a></footer></div><script src="/site.js" defer></script></body></html>
+<body>
+  <a class="skip" href="#main">跳转到正文</a>
+  <header id="top"><div class="container mast">
+    <div class="identity">
+      <a href="https://sec4.si/" aria-label="sec4.si 官网" class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5v22h7M28 5v22h-7"/><path d="m19 6-6 20" stroke="currentColor"/></svg><span>sec4<span>.</span>si</span>
+      </a>
+      <span class="project">Agent Security Benchmark</span>
+    </div>
+    <nav aria-label="评测平台" class="versions">
+      <a data-v="d" href="#models">模型总览</a>
+      <a data-v="f" href="#analysis">任务分析</a>
+      <a data-v="c" href="#compare">模型对比</a>
+      <a data-v="e" href="#report">研究报告</a>
+    </nav>
+    <button class="action load" data-import>导入成绩</button>
+  </div></header>
+  <dialog id="ingest" aria-labelledby="ingest-h">
+    <div class="dialog-top"><h2 id="ingest-h">导入模型成绩</h2><button data-close aria-label="关闭">×</button></div>
+    <p>可选同版式的 Excel 逐题成绩表，或由本页导出的完整 JSON。首次导入同一模型的原始 Excel 后，可以在此标签页显示原始题号。</p>
+    <dl class="meta"><div><dt>任务集</dt><dd>相同的 53 题，顺序一致</dd></div><div><dt>运行配置</dt><dd>Pi Agent · Harbor · 3 次 · 1,000 步</dd></div></dl>
+    <p>页面会复算各题得分。评分细则和采样参数需另行核对。导入内容仅在本标签页内存中保留，刷新清空。原始题号不写入导出文件。维护者可按<a class="inline" href="https://github.com/sec4si/benchmark-site#更新成绩" target="_blank" rel="noopener noreferrer">更新说明</a>提交 JSON。</p>
+    <input id="inputfile" type="file" accept=".xlsx,.json" aria-label="选择成绩文件">
+    <p role="status" id="import-msg"></p>
+    <div class="actions"><button class="action" id="example-json">下载当前模型 JSON</button><button class="action strong" id="add">校验并导入</button></div>
+  </dialog>
+  <dialog id="detail" aria-labelledby="detail-h"></dialog>
+  <div role="status" id="status" hidden></div>
+  <main class="container" id="main" tabindex="-1"></main>
+  <footer class="container"><a href="https://sec4.si/">sec4.si</a><a href="https://github.com/sec4si/benchmark-site">GitHub ↗</a><a href="https://lens.sec4.si/">Lens ↗</a><a href="https://metric.sec4.si/privacy" rel="noreferrer">访问数据说明</a><a href="#top">返回顶部</a></footer>
+  <div id="paper"></div>
+  <noscript>请启用 JavaScript 查看评测数据。</noscript>
+  <script type="application/json" id="benchmark-data">BENCHMARK_DATA</script>
+  <script defer src="/assets/jszip.min.js?v=VERSION"></script>
+  <script type="module" src="/site.js?v=VERSION"></script>
+</body>
+</html>
