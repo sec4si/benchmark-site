@@ -1,6 +1,7 @@
 import { parseResult, sourceResult } from './schema.js'
 
-const {catalog,models:database}=JSON.parse(document.getElementById('benchmark-data').textContent)
+const {catalog,models:database,releases}=JSON.parse(document.getElementById('benchmark-data').textContent)
+const benchTag='v'+releases[0].version
 const {protocol:baseConfig,tasks:topics}=catalog
 const taskSet=baseConfig.task_set_sha256
 const domains=[...new Set(topics.map(t=>t.domain))]
@@ -12,7 +13,7 @@ const el=id=>document.getElementById(id)
 const requireValid=(b,msg)=>{if(!b)throw new Error(msg)}
 function route(){
  const [hash,anchor]=location.hash.slice(1).split('/')
- const key=new Map([['models','d'],['analysis','f'],['compare','c'],['report','e']]).get(hash)
+ const key=new Map([['models','d'],['analysis','f'],['compare','c'],['report','e'],['releases','r']]).get(hash)
  if(!key && latestView && hash && el(hash))return
  const view=key||(['e','f','c'].find(s=>new URLSearchParams(location.search).get('style')===s)||'d')
  if(el('detail').open)el('detail').close()
@@ -20,7 +21,7 @@ function route(){
  document.documentElement.dataset.view=view
  render(view)
  const section=anchor||(!key&&hash)
- if(section&&el(section))el(section).scrollIntoView()
+ if(section&&el(section)&&!(view==='r'&&section===benchTag))el(section).scrollIntoView()
  else window.scrollTo(0,0)
 }
 el('detail').addEventListener('close',()=>{
@@ -32,7 +33,7 @@ document.addEventListener('click',e=>{
  if(!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)return
  const id=a.getAttribute('href').slice(1)
  if(!el(id))return
- const parent={d:'models',f:'analysis',e:'report',c:'compare'}[latestView]
+ const parent={d:'models',f:'analysis',e:'report',c:'compare',r:'releases'}[latestView]
  e.preventDefault()
  const next='#'+parent+'/'+id
  if(next!==location.hash)history.pushState({section:id},'',next)
@@ -137,6 +138,35 @@ el('add').onclick=async()=>{
  }catch(e){msg.textContent=e instanceof SyntaxError||!/[一-龥]/.test(e.message)?'文件解析失败，请使用同版式的逐题表或本站 JSON。':e.message}
  finally{el('add').disabled=false}
 }
+function releaseHistory(){
+  const github='https://github.com/sec4si/benchmark-site'
+  const versions=releases.map(({version,date,title,summary,sections},i)=>{
+    const tag='v'+version
+    return `<section class="release-entry" id="${tag}" aria-labelledby="release-${tag}">
+      <div class="release-id">
+        <a href="#releases/${tag}" aria-label="Bench ${tag} 的固定链接">${tag}</a>
+        <time datetime="${date}">${date}</time>
+        ${i===0?'<span class="current-release">当前版本</span>':''}
+      </div>
+      <div class="release-copy">
+        <h2 id="release-${tag}">${title}</h2>
+        <p class="release-summary">${summary}</p>
+        <dl>${sections.map(({title,body})=>`<div><dt>${title}</dt><dd>${body}</dd></div>`).join('')}</dl>
+        <div class="release-links">
+          <a href="${github}/releases/tag/${tag}">GitHub Release ↗</a>
+          <a href="${github}/tree/${tag}/data">本版数据快照 ↗</a>
+          <a href="/releases/${tag}.md" download>下载 Markdown ↓</a>
+        </div>
+      </div>
+    </section>`
+  })
+  return `<div class="release-heading"><div>
+    <div class="overline">Agent Security Benchmark</div>
+    <h1>发布说明</h1></div>
+    <a class="inline" href="#models">返回模型总览 →</a>
+  </div>${versions.join('')}`
+}
+
 // Render from validated raw trials so all derived views stay in sync.
 function render(view){
   const $=(s,node=document)=>node.querySelector(s)
@@ -206,7 +236,7 @@ function render(view){
     const blob=new Blob([content],{type:csv?'text/csv;charset=utf-8':'application/json;charset=utf-8'})
     const link=document.createElement('a')
     link.href=URL.createObjectURL(blob)
-    link.download=`sec4si-${config.model.replace(/[^a-z0-9.-]/gi,'_')}-${current.date.slice(0,10)}-${rows.length}-tasks.${format}`
+    link.download=`sec4si-${benchTag}-${config.model.replace(/[^a-z0-9.-]/gi,'_')}-${current.date.slice(0,10)}-${rows.length}-tasks.${format}`
     document.body.append(link);link.click();link.remove()
     setTimeout(()=>URL.revokeObjectURL(link.href),30000)
   }
@@ -221,7 +251,7 @@ function render(view){
   const summary=`评测覆盖 53 道安全任务，每题测试三次。159 次有效试验的平均得分为 ${fmt(mean)} 分。${m.ever} 道任务至少一次满分，其中 ${m.perfect} 道三次均为满分。另有 ${m.zero} 道任务三次均为零分。`
   const definition='每道任务取三次得分的算术平均值，再对 53 道任务等权平均。计算使用原始分数，表中均分和极差保留两位小数。'
   const spreadText=`${m.fixed} 道任务的三次得分完全相同，其中 ${m.perfect} 道始终满分，${m.zero} 道始终零分，${groups[8].n} 道得分介于两者之间。${groups[2].n} 道任务的得分有变化，其中 ${groups[3].n} 道既出现过零分，也出现过满分。`
-  const meta=`<dl class="meta">${[['模型标识',config.model],['智能体','Pi Agent'],['运行环境','Harbor'],['每题试次','3 次'],['单次步数上限','1,000 步'],['截取时间',stamp]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`
+  const meta=`<dl class="meta">${[['Bench 版本',benchTag],['模型标识',config.model],['智能体','Pi Agent'],['运行环境','Harbor'],['每题试次','3 次'],['单次步数上限','1,000 步'],['截取时间',stamp]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`
 
   const chooseModel=(index,id,label,except=-1)=>`<label class="model-select"><span>${label}</span><select aria-label="${label}" id="${id}">${models.map((m,i)=>`<option value="${i}" ${i===index?'selected':''} ${i===except?'disabled':''}>${m.label}</option>`).join('')}</select></label>`
   const statusFor=t=>t.low===100?'三次满分':t.high===0?'三次零分':t.range===0?'三次相同，部分得分':t.range===100?'零分与满分并存':'得分有变化'
@@ -411,7 +441,7 @@ function render(view){
    const sections=[['abstract','摘要'],['setup','评测设计'],['observations','逐次结果'],['repeat','任务内差异'],['limits','局限性'],['tasks','附录　逐题成绩']]
    return `<div class="article-layout">
    <article>${models.length>1?chooseModel(active,'model','切换模型'):''}
-     <div class="folio"><span>技术报告</span><span>数据截取于 ${stamp}</span></div>
+     <div class="folio"><span>技术报告 · Bench ${benchTag}</span><span>数据截取于 ${stamp}</span></div>
      <h1>${reportTitle}</h1>
      <div class="byline">${displayModel} 与 Pi Agent 在 Harbor 上的 53 题评测</div>
      <section class="abstract" id="abstract"><p><strong>摘要</strong>${summary}</p></section>
@@ -444,7 +474,7 @@ function render(view){
    ${taskPanel}${resources}`
   }
   function printLayout(){
-   const banner=`<div class="running"><b>sec4.si</b><span>Agent Security Benchmark</span><span>${current.date.slice(0,10)}</span></div>`
+   const banner=`<div class="running"><b>sec4.si</b><span>Agent Security Benchmark · ${benchTag}</span><span>${current.date.slice(0,10)}</span></div>`
    const end=n=>`<div class="bottomline"><span>Pi Agent / Harbor 逐题成绩表　·　${stamp}</span><b>${n} / 2</b></div>`
    const mini=rows=>`<table><thead><tr>${['任务','第 1 次','第 2 次','第 3 次','均分','极差'].map(n=>`<th>${n}</th>`).join('')}</tr></thead><tbody>
     ${rows.map(t=>`<tr><td>T${pad(t.id)}</td>${t.scores.map(s=>`<td>${s}</td>`).join('')}<td>${fmt(t.mean)}</td><td>${fmt(t.range)}</td></tr>`).join('')}
@@ -466,8 +496,8 @@ function render(view){
   }
   let list=records.slice()
   const main=$('#main')
-  main.innerHTML=view==='e'?article():view==='f'?explorer():view==='c'?pairwise():overview()
-  $('#paper').innerHTML=printLayout()
+  main.innerHTML=view==='r'?releaseHistory():view==='e'?article():view==='f'?explorer():view==='c'?pairwise():overview()
+  $('#paper').innerHTML=view==='r'?'':printLayout()
   $$('[data-v]').forEach(a=>a.removeAttribute('aria-current'))
   $('[data-v="'+view+'"]').setAttribute('aria-current','page')
   document.title=$('#main h1').textContent+' · Benchmark · sec4.si'
@@ -476,6 +506,7 @@ function render(view){
    const btn=e.target.closest('[data-task]')
    if(btn)showTask(+btn.dataset.task,btn.closest('#rows')?list:records)
   }
+  if(view==='r')return
   if(view==='c'){
    el('left-model').onchange=e=>{leftModel=Number(e.target.value);render(view)}
    if(el('right-model'))el('right-model').onchange=e=>{rightModel=Number(e.target.value);render(view)}

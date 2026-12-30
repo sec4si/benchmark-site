@@ -1,6 +1,7 @@
 import { readFile, readdir } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { validateReleases } from './releases.mjs'
 import { validateCatalog, publicModels } from '../public/schema.js'
 
 async function readJSON(file) {
@@ -27,10 +28,12 @@ export async function loadData(root = fileURLToPath(new URL('../data/',import.me
     sources.push({file,raw:await readJSON(path.join(dir,file))})
   }
   const models = publicModels(sources,catalog.protocol)
-  return {catalog,models}
+  const pkg = await readJSON(fileURLToPath(new URL('../package.json',import.meta.url)))
+  const releases = validateReleases(await readJSON(path.join(root,'releases.json')),pkg.version)
+  return {catalog,models,releases}
 }
 
 if (path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const {catalog,models} = await loadData()
-  console.log('Validated '+models.length+' model(s) × '+catalog.tasks.length+' tasks × 3 runs.')
+  const {catalog,models,releases} = await loadData()
+  console.log('Validated Bench v'+releases[0].version+' · '+models.length+' model(s) × '+catalog.tasks.length+' tasks × 3 runs.')
 }

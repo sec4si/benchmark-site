@@ -1,6 +1,6 @@
 # sec4.si · Agent Security Benchmark
 
-[模型总览](https://benchmark.sec4.si/) · [任务分析](https://benchmark.sec4.si/#analysis) · [模型对比](https://benchmark.sec4.si/#compare) · [研究报告](https://benchmark.sec4.si/#report) · [公开数据索引](https://benchmark.sec4.si/data/index.json)
+[模型总览](https://benchmark.sec4.si/) · [任务分析](https://benchmark.sec4.si/#analysis) · [模型对比](https://benchmark.sec4.si/#compare) · [研究报告](https://benchmark.sec4.si/#report) · [发布说明](https://benchmark.sec4.si/#releases) · [公开数据索引](https://benchmark.sec4.si/data/index.json)
 
 本站展示智能体在 53 道安全任务上的三次观测。页面根据原始得分计算均分、极差和各赛道汇总。每题仅有三次观测，极差用来描述已观察到的波动。比较模型时，还应核对采样参数和评分细则。
 
@@ -31,6 +31,16 @@
 ```
 
 不要在成绩 JSON 中保存均分、极差或百分比。题目短标题、介绍、赛道与领域统一在 [data/tasks.json](data/tasks.json) 维护。公开题号与任务的对应关系固定。若任务集、步数预算或评分方式改变，应为新版本单独建组，避免混入本组对比。
+
+## 发布 Bench 新版本
+
+首版 [v0.1.0](https://benchmark.sec4.si/#releases/v0.1.0) 的数据可从[对应的 Git 标签](https://github.com/sec4si/benchmark-site/tree/v0.1.0/data)取回。常规新增同一评测版本的模型只需提交成绩 JSON。网站会持续更新，复核历史数据时请使用对应标签。
+
+以将来发布 `v0.1.2` 为例
+
+1. 运行 `npm version 0.1.2 --no-git-tag-version` 同步更新包版本与锁文件。在 [data/releases.json](data/releases.json) 顶部添加一项，版本号填 `0.1.2`，填写发布日期、标题、摘要和各节正文。旧记录保留，按版本和日期倒序排列。
+2. 运行 `npm run build`。核对 `dist/releases/v0.1.2.md` 和 `/#releases/v0.1.2`，确认发布说明只包含公开信息。`/data/index.json` 中的 `bench_version` 标识评测版本，`version` 继续用作静态资源指纹。
+3. 提交并验证 Pages 部署，在题库和本站各自核准的提交上发布同名 GitHub Release。本站使用构建生成的 Markdown 作为说明。每次使用新标签，保留历史版本。
 
 ## 发布与复核
 

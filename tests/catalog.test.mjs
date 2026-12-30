@@ -2,15 +2,37 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { loadData } from '../scripts/catalog.mjs'
+import { validateReleases, markdown } from '../scripts/releases.mjs'
 import { isoDate, parseResult, publicModels, sourceResult, validateCatalog } from '../public/schema.js'
 
-const {catalog, models} = await loadData()
+const {catalog, models, releases} = await loadData()
 const sample = models[0]
 const protocol = catalog.protocol
 const fixture = () => sourceResult(structuredClone(sample.config),sample.scores)
 const parse = raw => parseResult(raw,protocol)
 const groups = (...items) => publicModels(items.map((raw,i)=>({file:'model-'+i+'.json',raw})),protocol)
 
+test('release history keeps tagged links and separate snapshots', () => {
+  assert.ok(releases.some(r=>r.version==='0.1.0'))
+  for (const release of releases) {
+    const note = markdown(release)
+    assert.ok(note.includes('/#releases/v'+release.version))
+    assert.ok(note.includes('benchmark-site/tree/v'+release.version+'/data'))
+    for (const {body} of release.sections) assert.ok(note.includes(body))
+    assert.doesNotMatch(note,/github\.com\/sec4si\/benchmark\//)
+  }
+})
+test('release validation requires chronological, distinct versions matching the package', () => {
+  const previous = {...releases[0],version:'0.1.0'}
+  const next = {...previous,version:'0.1.2'}
+  const newest = {...previous,version:'0.1.10'}
+  assert.deepEqual(validateReleases([newest,next,previous],'0.1.10'),[newest,next,previous])
+  for (const items of [[],[previous],[next,next],[next,newest],[{...next,date:'2026-02-30'}],
+      [{...next,date:'2000-01-01'},previous],[{...next,version:'v0.1.2'}],[{...next,extra:'internal'}],
+      [{...next,title:'<b>example</b>'}],[{...next,sections:[]}],[{...next,sections:[{title:'a',body:'b',extra:1}]}]]) {
+    assert.throws(()=>validateReleases(items,'0.1.2'))
+  }
+})
 test('all published JSON files are complete and round-trip through the website format', () => {
   assert.ok(models.length)
   for (const m of models) {
